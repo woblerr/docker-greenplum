@@ -84,7 +84,7 @@ Greengage 6:
 Greengage 7:
 | Image | Greengage Version | Ubuntu 22.04 | Oracle Linux 8 | Platform |
 |---|---|---|---| ---|
-| greengage | 7.5.1| `7.5.1`, `7.5.1-ubuntu22.04` | `7.5.1-oraclelinux8` | `linux/amd64`, `linux/arm64` |
+| greengage | 7.6.0| `7.6.0`, `7.6.0-ubuntu22.04` | `7.6.0-oraclelinux8` | `linux/amd64`, `linux/arm64` |
 
 WarehousePG 6:
 | Image | WarehousePG Version | Ubuntu 22.04 | Oracle Linux 8 | Platform |
@@ -99,7 +99,7 @@ WarehousePG 7:
 open-gpdb 6:
 | Image | open-gpdb Version | Ubuntu 22.04 | Oracle Linux 8 | Platform |
 |---|---|---|---| ---|
-| opengpdb | 6.30.4| `6.30.4`, `6.30.4-ubuntu22.04` | - | `linux/amd64`, `linux/arm64` |
+| opengpdb | 6.30.5| `6.30.5`, `6.30.5-ubuntu22.04` | - | `linux/amd64`, `linux/arm64` |
 
 Starting with open-gpdb 6.30.4, the image does not install the extension files for `plpythonu`, `plpython2u`, or `plperlu` by default. Check initialization scripts and backups that create these extensions before upgrading.
 
@@ -281,7 +281,7 @@ docker run -p 5432:5432 \
   -e GREENPLUM_PASSWORD=gparray \
   -e GREENPLUM_YEZZEY_ENABLE=true \
   -v $(pwd)/yproxy.yaml:/data/yproxy.yaml \
-  -d opengpdb:6.30.4
+  -d opengpdb:6.30.5
 ```
 
 ### Docker Compose
@@ -379,7 +379,7 @@ For Ubuntu based images:
 make build_greengage_6_ubuntu TAG_GREENGAGE_6=6.32.0
 ```
 ```bash
-make build_greengage_7_ubuntu TAG_GREENGAGE_7=7.5.1
+make build_greengage_7_ubuntu TAG_GREENGAGE_7=7.6.0
 ```
 
 For Oracle Linux based images:
@@ -387,7 +387,7 @@ For Oracle Linux based images:
 make build_greengage_6_oraclelinux TAG_GREENGAGE_6=6.32.0
 ```
 ```bash
-make build_greengage_7_oraclelinux TAG_GREENGAGE_7=7.5.1
+make build_greengage_7_oraclelinux TAG_GREENGAGE_7=7.6.0
 ```
 
 **WarehousePG:**
@@ -412,7 +412,7 @@ make build_warehousepg_7_oraclelinux TAG_WAREHOUSEPG_7=7.7.0-WHPG
 
 For Ubuntu based images:
 ```bash
-make build_opengpdb_6_ubuntu TAG_OPENGPDB_6=6.30.4
+make build_opengpdb_6_ubuntu TAG_OPENGPDB_6=6.30.5
 ```
 
 **Manual build examples:**
@@ -427,7 +427,7 @@ Greengage simple manual build:
 docker buildx build -f docker/greengage/ubuntu22.04/6/Dockerfile -t greengage:6.32.0 .
 ```
 ```bash
-docker buildx build -f docker/greengage/ubuntu22.04/7/Dockerfile -t greengage:7.5.1 .
+docker buildx build -f docker/greengage/ubuntu22.04/7/Dockerfile -t greengage:7.6.0 .
 ```
 
 Greengage OracleLinux manual build:
@@ -435,7 +435,7 @@ Greengage OracleLinux manual build:
 docker buildx build -f docker/greengage/oraclelinux8/6/Dockerfile -t greengage:6.32.0-oraclelinux8 .
 ```
 ```bash
-docker buildx build -f docker/greengage/oraclelinux8/7/Dockerfile -t greengage:7.5.1-oraclelinux8 .
+docker buildx build -f docker/greengage/oraclelinux8/7/Dockerfile -t greengage:7.6.0-oraclelinux8 .
 ```
 
 WarehousePG simple manual build:
@@ -456,7 +456,7 @@ docker buildx build -f docker/warehousepg/oraclelinux8/7/Dockerfile -t warehouse
 
 open-gpdb simple manual build:
 ```bash
-docker buildx build -f docker/opengpdb/ubuntu22.04/6/Dockerfile -t opengpdb:6.30.4 .
+docker buildx build -f docker/opengpdb/ubuntu22.04/6/Dockerfile -t opengpdb:6.30.5 .
 ```
 
 Manual build with specific component version for `linux/amd64` platform:

@@ -23,20 +23,20 @@ ARG LIBSIGAR_COMMIT_HASH="e8961a6674cc4d292e61b353b5c36bfc345434cc"
 ARG GPDB_REPO_URL="https://github.com/GreengageDB/greengage.git"
 ARG GPDB_VERSION="6.32.0"
 ARG DISKQUOTA_DOWNLOAD_URL="https://github.com/GreengageDB/diskquota/archive/refs/tags"
-ARG DISKQUOTA_VERSION="2.4.1"
+ARG DISKQUOTA_VERSION="2.4.4"
 ARG PXF_DOWNLOAD_URL="https://github.com/GreengageDB/pxf/archive/refs/tags"
-ARG PXF_VERSION="6.17.5"
+ARG PXF_VERSION="6.18.2"
 ARG GPBACKUP_DOWNLOAD_URL="https://github.com/GreengageDB/gpbackup/archive/refs/tags"
-ARG GPBACKUP_VERSION="1.32.0"
+ARG GPBACKUP_VERSION="1.32.1"
 ARG GPBACKUP_S3_PLUGIN_DOWNLOAD_URL="https://github.com/GreengageDB/gpbackup-s3-plugin/archive/refs/tags"
-ARG GPBACKUP_S3_PLUGIN_VERSION="1.11.0"
+ARG GPBACKUP_S3_PLUGIN_VERSION="1.11.2"
 ARG GPBACKMAN_DOWNLOAD_URL="https://github.com/woblerr/gpbackman/archive/refs/tags"
-ARG GPBACKMAN_VERSION="v0.13.0"
+ARG GPBACKMAN_VERSION="v0.14.0"
 ARG WALG_DOWNLOAD_URL="https://github.com/wal-g/wal-g"
 # Wait new WAL-G release
 ARG WALG_VERSION="v3.0.9"
 ARG GOSU_VERSION="1.20"
-ARG ZSTD_VERSION="1.5.7"
+ARG ZSTD_VERSION="1.6.0"
 ARG ZSTD_DOWNLOAD_URL="https://github.com/facebook/zstd/archive/refs/tags"
 
 FROM oraclelinux:${OL_VERSION} AS builder
@@ -414,6 +414,7 @@ COPY --chown=${GREENPLUM_USER}:${GREENPLUM_GROUP} --from=go_builder \
     /opt/go/bin/gpbackup \
     /opt/go/bin/gprestore \
     /opt/go/bin/gpbackup_helper \
+    /opt/go/bin/ggcheckmigrate \
     /usr/local/greenplum-db/bin/
 COPY --chown=${GREENPLUM_USER}:${GREENPLUM_GROUP} --from=go_builder /opt/go/bin/gpbackup_s3_plugin /usr/local/greenplum-db/bin/gpbackup_s3_plugin
 COPY --chown=${GREENPLUM_USER}:${GREENPLUM_GROUP} --from=go_builder /usr/local/pxf /usr/local/pxf
