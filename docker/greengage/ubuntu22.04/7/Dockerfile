@@ -11,7 +11,7 @@ ARG REPO_BUILD_TAG
 ARG UBUNTU_VERSION="22.04"
 ARG GOLANG_VERSION="1.27.5"
 ARG GPDB_DOWNLOAD_URL="https://github.com/GreengageDB/greengage/archive/refs/tags"
-ARG GPDB_VERSION="7.6.0"
+ARG GPDB_VERSION="7.6.1"
 ARG DISKQUOTA_DOWNLOAD_URL="https://github.com/GreengageDB/diskquota/archive/refs/tags"
 ARG DISKQUOTA_VERSION="2.4.4"
 ARG PXF_DOWNLOAD_URL="https://github.com/GreengageDB/pxf/archive/refs/tags"
